@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMARLİVE - Oyun & Sesli Sohbet</title>
+    <meta name="description" content="LUMARLİVE - Oyun, sohbet ve topluluk deneyimini tek yerde yaşa. Eğlenceye tek dokunuş!">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxOCIgZmlsbD0iIzhBNjNGRiIgc3Ryb2tlPSIjMjJEM0VFIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTIgMjBMMTggMjZMMjggMTYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIxMCIgcj0iMiIgZmlsbD0iIzIyRDNFRSIvPgogIDxjaXJjbGUgY3g9IjEwIiBjeT0iMjUiIHI9IjEuNSIgZmlsbD0iIzhBNjNGRiIvPgogIDxjaXJjbGUgY3g9IjMwIiBjeT0iMjUiIHI9IjEuNSIgZmlsbD0iIzhBNjNGRiIvPgo8L3N2Zz4K" type="image/svg+xml">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Kode+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Spline Runtime -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.44/build/spline-viewer.js"></script>
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0B0B0F;
+            --bg-secondary: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: #4D4D4D;
+            --brand-primary: #8A63FF;
+            --brand-secondary: #22D3EE;
+            --border-subtle: rgba(255, 255, 255, 0.25);
+        }
+        
+        body {
+            font-family: 'Kode Mono', 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 7.6923%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            height: 40px;
+            width: 40px;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .lang-select {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 0px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-select:hover {
+            border-color: var(--brand-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a2e 100%);
+            background-image: 
+                linear-gradient(rgba(11, 11, 15, 0.8), rgba(11, 11, 15, 0.8)),
+                url('https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/q7hxsyto_Ads%C4%B1z%20tasar%C4%B1m.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 7.6923%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', 'Rajdhani', 'Kode Mono', monospace;
+            font-size: clamp(54px, 10vw, 88px);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            position: relative;
+            
+            background: linear-gradient(135deg, 
+                #ff006e 0%,
+                #8A63FF 25%, 
+                #22D3EE 50%, 
+                #06ffa5 75%,
+                #ffbe0b 100%
+            );
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            animation: gradientShift 4s ease-in-out infinite;
+            
+            filter: drop-shadow(0 0 20px rgba(138, 99, 255, 0.4)) 
+                    drop-shadow(0 0 40px rgba(34, 211, 238, 0.3));
+            
+            transform: perspective(1000px) rotateX(10deg);
+            text-transform: uppercase;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 200% 50%; }
+            75% { background-position: 300% 50%; }
+        }
+        
+        .hero-tagline {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .store-badge {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .store-badge img {
+            height: 60px;
+            width: 180px;
+            object-fit: contain;
+        }
+        
+        .store-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .spline-container {
+            width: 100%;
+            height: 700px;
+            position: relative;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            color: var(--brand-primary);
+            font-size: 32px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        /* Content Sections */
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 7.6923%;
+        }
+        
+        .section-content {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .section-content.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        .section-description {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 500px;
+        }
+        
+        .section-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 0px;
+            transition: transform 0.5s ease;
+        }
+        
+        .section-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Store Section */
+        .store-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 7.6923%;
+            background: var(--bg-secondary);
+        }
+        
+        .store-content {
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .store-title {
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        .store-description {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+        
+        .store-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .store-badge-large {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .store-badge-large img {
+            height: 80px;
+            width: 240px;
+            object-fit: contain;
+        }
+        
+        .store-badge-large:hover {
+            transform: scale(1.08);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 40px 7.6923%;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] .hero-content,
+        [dir="rtl"] .section-content {
+            direction: rtl;
+        }
+        
+        [dir="rtl"] .text-right { text-align: left; }
+        [dir="rtl"] .text-left { text-align: right; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-content,
+            .section-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .text-left,
+            .text-right {
+                text-align: center;
+            }
+            
+            .spline-container {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px 20px;
+                height: 70px;
+            }
+            
+            .hero,
+            .content-section {
+                padding: 70px 20px 40px;
+            }
+            
+            .store-section {
+                padding: 60px 20px;
+            }
+            
+            .footer {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-links {
+                gap: 20px;
+            }
+            
+            .store-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .spline-container {
+                height: 400px;
+            }
+            
+            .section-image {
+                height: 300px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/d73o5hqt_Ads%C4%B1z%20tasar%C4%B1m.png" alt="LUMARLİVE" class="logo">
+            <span class="logo-text">LUMARLİVE</span>
+        </div>
+        
+        <nav class="nav">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <select class="lang-select" id="languageSelect">
+                <option value="tr">TR</option>
+                <option value="en">EN</option>
+                <option value="ar">AR</option>
+            </select>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-left fade-in">
+                <h1 class="hero-title">LUMARLİVE</h1>
+                <p class="hero-tagline" id="heroTagline">Oyun & Sesli Sohbet — Eğlenceye tek dokunuş.</p>
+                
+                <div class="cta-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gR29vZ2xlIFBsYXkgSWNvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiwgMTApIj4KICAgIDxwYXRoIGQ9Ik0zLjYwOSAzLjM1OUwxNi41MDUgMTYuMjU1TDguNzU1IDI0LjAwNUwwLjg1OSAxNi4xMDlDLTAuNTMxIDE0LjcxOS0wLjUzMSAxMi40NjkgMC44NTkgMTEuMDc5TDMuNjA5IDMuMzU5WiIgZmlsbD0iI0VBNDMzNSIvPgogICAgPHBhdGggZD0iTTE2LjUwNSAxNi4yNTVMOC43NTUgMjQuMDA1TDMuNjA5IDI4LjE1MUMyLjIxOSAyOS41NDEtMC4wMzEgMjkuNTQxLTEuNDIxIDI4LjE1MUwzLjYwOSAzLjM1OUwxNi41MDUgMTYuMjU1WiIgZmlsbD0iI0ZCQkMwNCIvPgogICAgPHBhdGggZD0iTTE2LjUwNSAxNi4yNTVMMjQuMjU1IDguNTA1QzI1LjY0NSA3LjExNSAyNS42NDUgNC44NjUgMjQuMjU1IDMuNDc1TDE2LjUwNSAxNi4yNTVaIiBmaWxsPSIjNDI4NUY0Ii8+CiAgICA8cGF0aCBkPSJNOC43NTUgMjQuMDA1TDE2LjUwNSAxNi4yNTVMMjQuMjU1IDI0LjAwNUMyNS42NDUgMjUuMzk1IDI1LjY0NSAyNy42NDUgMjQuMjU1IDI5LjAzNUw4Ljc1NSAyNC4wMDVaIiBmaWxsPSIjMzRBODUzIi8+CiAgPC9nPgogIAogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI1MCIgeT0iMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZmlsbD0iI0ZGRkZGRiIgZm9udC13ZWlnaHQ9IjQwMCI+R0VUIElUIE9OPC90ZXh0PgogIDx0ZXh0IHg9IjUwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+R29vZ2xlIFBsYXk8L3RleHQ+Cjwvc3ZnPgo=" alt="Get it on Google Play">
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gQXBwbGUgTG9nbyAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSwgOCkiPgogICAgPHBhdGggZD0iTTE5LjY2NSAxMC4zNUMxOS4zMTQgNi43MjUgMjIuNDE0IDQuOTc1IDIyLjU4NiA0Ljg2M0MyMC44MTQgMi4zMTUgMTguMDM5IDEuOTY4IDE3LjEwMiAxLjk0NEMxNC43OTcgMS42OTkgMTIuNTY2IDMuMzQ1IDExLjM4NCAzLjM0NUMxMC4xNzcgMy4zNDUgOC4zODUgMS45NjggNi40NjEgMi4wMDhDNC4wODkgMi4wNDkgMS44OSAzLjUwOCAwLjYzMiA1Ljc3M0MtMi4wMTcgMTAuNDE3IDAuMDA1IDE3LjE3NyAyLjU0NCAyMC45MzRDMy44MTQgMjIuNzcxIDUuMzI5IDI0Ljg0MSA3LjI1MyAyNC43NzJDOS4xMzcgMjQuNjk2IDkuODMgMjMuNTU5IDEyLjEwNiAyMy41NTlDMTQuMzU4IDIzLjU1OSAxNS4wMSAyNC43NzIgMTYuOTc2IDI0LjcyN0MxOC45OTggMjQuNjk2IDIwLjMyMyAyMi44NjEgMjEuNTQ4IDIxLjAwOUMyMy4wNDEgMTguOTEyIDIzLjY0MyAxNi44NDcgMjMuNjYzIDE2LjczNkMyMy42MTMgMTYuNzE4IDE5LjcyMyAxNS4yNzIgMTkuNjY1IDEwLjM1WiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTTE2LjIxMiAwLjE2MkMxNy4yNTggLTEuMDEzIDE3Ljk0OCAtMi41OTUgMTcuNzU2IC00LjJDMTYuNDE0IC00LjEzOCAxNC43NDEgLTMuMzM0IDEzLjY1NyAtMi4xODFDMTIuNjkxIC0xLjE2OCAxMS44NjEgMC40NjYgMTIuMDc2IDIuMDAzQzEzLjU4MyAyLjExOCAxNS4xMzUgMS4zMSAxNi4yMTIgMC4xNjJaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9nPgogIAogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI1MCIgeT0iMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmaWxsPSIjRkZGRkZGIiBmb250LXdlaWdodD0iNDAwIj5ET1dOTE9BRCBPTiBUSEU8L3RleHQ+CiAgPHRleHQgeD0iNTAiIHk9IjMyIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjRkZGRkZGIj5BcHAgU3RvcmU8L3RleHQ+Cjwvc3ZnPgo=" alt="Download on the App Store">
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gQW5kcm9pZCBSb2JvdCBJY29uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyLCA4KSI+CiAgICA8cGF0aCBkPSJNMTcuNiA5LjQ4TDE2LjA1IDYuODRDMTUuOTEgNi42MiAxNS42NSA2LjUzIDE1LjQzIDYuNjdDMTUuMjEgNi44MSAxNS4xMiA3LjA3IDE1LjI2IDcuMjlMMTYuODIgOS45NEMxNC45NSA4Ljk2IDEyLjY1IDguOTYgMTAuNzggOS45NEwxMi4zNCA3LjI5QzEyLjQ4IDcuMDcgMTIuMzkgNi44MSAxMi4xNyA2LjY3QzExLjk1IDYuNTMgMTEuNjkgNi42MiAxMS41NSA2Ljg0TDEwIDkuNDhDNy44NSAxMC44MSA2LjUgMTMuMTIgNi41IDE1Ljc1SDIxLjFDMjEuMSAxMy4xMiAxOS43NSAxMC44MSAxNy42IDkuNDhaTTEwLjI1IDEzLjhDOS42NiAxMy44IDkuMTggMTMuMzIgOS4xOCAxMi43M0M5LjE4IDEyLjE0IDkuNjYgMTEuNjYgMTAuMjUgMTEuNjZDMTAuODQgMTEuNjYgMTEuMzIgMTIuMTQgMTEuMzIgMTIuNzNDMTEuMzIgMTMuMzIgMTAuODQgMTMuOCAxMC4yNSAxMy44Wk0xNy4zNSAxMy44QzE2Ljc2IDEzLjggMTYuMjggMTMuMzIgMTYuMjggMTIuNzNDMTYuMjggMTIuMTQgMTYuNzYgMTEuNjYgMTcuMzUgMTEuNjZDMTcuOTQgMTEuNjYgMTguNDIgMTIuMTQgMTguNDIgMTIuNzNDMTguNDIgMTMuMzIgMTcuOTQgMTMuOCAxNy4zNSAxMy44WiIgZmlsbD0iIzNEREM4NCIvPgogICAgPHJlY3QgeD0iNi41IiB5PSIxNi41IiB3aWR0aD0iMTQuNiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiMzRERDODQiLz4KICAgIDxwYXRoIGQ9Ik0xMS44IDIwLjVMMTMuOCAyMi41TDE1LjggMjAuNSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTMuOCAxOC41VjIyLjUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICAKICA8IS0tIFRleHQgLS0+CiAgPHRleHQgeD0iNTAiIHk9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI0MDAiPkRPV05MT0FEPC90ZXh0PgogIDx0ZXh0IHg9IjUwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+QVBLIEZpbGU8L3RleHQ+Cjwvc3ZnPgo=" alt="Download APK File">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-right fade-in">
+                <div class="spline-container">
+                    <spline-viewer url="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode"></spline-viewer>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="scrollToSection('future')">
+            &#8595;
+        </div>
+    </section>
+
+    <!-- Future Lifestyle Section -->
+    <section id="future" class="content-section">
+        <div class="section-content">
+            <div class="text-content text-left fade-in">
+                <h2 class="section-title" id="futureTitle">Geleceğin Yaşam Tarzı</h2>
+                <p class="section-description" id="futureDesc">Oyun, sohbet ve topluluk deneyimini tek yerde topla; daha özgür, daha eğlenceli.</p>
+            </div>
+            <div class="image-content fade-in">
+                <img 
+                    src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/sfnpdxro_01adbc9d-1c66-457e-9a06-295fbf81d0b1.jpeg"
+                    alt="LUMARLİVE Future Gaming Lifestyle"
+                    class="section-image"
+                    loading="lazy"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="content-section">
+        <div class="section-content reverse">
+            <div class="image-content fade-in">
+                <img 
+                    src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/qzn0rmqa_IMG_6191.png"
+                    alt="LUMARLİVE Community Together"
+                    class="section-image"
+                    loading="lazy"
+                >
+            </div>
+            <div class="text-content text-right fade-in">
+                <h2 class="section-title" id="communityTitle">Sağlıklı ve Güzel Topluluk</h2>
+                <p class="section-description" id="communityDesc">Saygı ve güven temelinde; eğlence, keşif ve yeni arkadaşlıklar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section id="store" class="store-section">
+        <div class="store-content fade-in">
+            <h2 class="store-title" id="storeTitle">Şimdi İndir</h2>
+            <p class="store-description" id="storeDesc">LUMARLİVE deneyimini mobil cihazında yaşa</p>
+            
+            <div class="store-badges">
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gR29vZ2xlIFBsYXkgSWNvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiwgMTApIj4KICAgIDxwYXRoIGQ9Ik0zLjYwOSAzLjM1OUwxNi41MDUgMTYuMjU1TDguNzU1IDI0LjAwNUwwLjg1OSAxNi4xMDlDLTAuNTMxIDE0LjcxOS0wLjUzMSAxMi40NjkgMC44NTkgMTEuMDc5TDMuNjA5IDMuMzU5WiIgZmlsbD0iI0VBNDMzNSIvPgogICAgPHBhdGggZD0iTTE2LjUwNSAxNi4yNTVMOC43NTUgMjQuMDA1TDMuNjA5IDI4LjE1MUMyLjIxOSAyOS41NDEtMC4wMzEgMjkuNTQxLTEuNDIxIDI4LjE1MUwzLjYwOSAzLjM1OUwxNi41MDUgMTYuMjU1WiIgZmlsbD0iI0ZCQkMwNCIvPgogICAgPHBhdGggZD0iTTE2LjUwNSAxNi4yNTVMMjQuMjU1IDguNTA1QzI1LjY0NSA3LjExNSAyNS42NDUgNC44NjUgMjQuMjU1IDMuNDc1TDE2LjUwNSAxNi4yNTVaIiBmaWxsPSIjNDI4NUY0Ii8+CiAgICA8cGF0aCBkPSJNOC43NTUgMjQuMDA1TDE2LjUwNSAxNi4yNTVMMjQuMjU1IDI0LjAwNUMyNS42NDUgMjUuMzk1IDI1LjY0NSAyNy42NDUgMjQuMjU1IDI5LjAzNUw4Ljc1NSAyNC4wMDVaIiBmaWxsPSIjMzRBODUzIi8+CiAgPC9nPgogIAogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI1MCIgeT0iMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZmlsbD0iI0ZGRkZGRiIgZm9udC13ZWlnaHQ9IjQwMCI+R0VUIElUIE9OPC90ZXh0PgogIDx0ZXh0IHg9IjUwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+R29vZ2xlIFBsYXk8L3RleHQ+Cjwvc3ZnPgo=" alt="Get it on Google Play">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gQXBwbGUgTG9nbyAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSwgOCkiPgogICAgPHBhdGggZD0iTTE5LjY2NSAxMC4zNUMxOS4zMTQgNi43MjUgMjIuNDE0IDQuOTc1IDIyLjU4NiA0Ljg2M0MyMC44MTQgMi4zMTUgMTguMDM5IDEuOTY4IDE3LjEwMiAxLjk0NEMxNC43OTcgMS42OTkgMTIuNTY2IDMuMzQ1IDExLjM4NCAzLjM0NUMxMC4xNzcgMy4zNDUgOC4zODUgMS45NjggNi40NjEgMi4wMDhDNC4wODkgMi4wNDkgMS44OSAzLjUwOCAwLjYzMiA1Ljc3M0MtMi4wMTcgMTAuNDE3IDAuMDA1IDE3LjE3NyAyLjU0NCAyMC45MzRDMy44MTQgMjIuNzcxIDUuMzI5IDI0Ljg0MSA3LjI1MyAyNC43NzJDOS4xMzcgMjQuNjk2IDkuODMgMjMuNTU5IDEyLjEwNiAyMy41NTlDMTQuMzU4IDIzLjU1OSAxNS4wMSAyNC43NzIgMTYuOTc2IDI0LjcyN0MxOC45OTggMjQuNjk2IDIwLjMyMyAyMi44NjEgMjEuNTQ4IDIxLjAwOUMyMy4wNDEgMTguOTEyIDIzLjY0MyAxNi44NDcgMjMuNjYzIDE2LjczNkMyMy42MTMgMTYuNzE4IDE5LjcyMyAxNS4yNzIgMTkuNjY1IDEwLjM1WiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTTE2LjIxMiAwLjE2MkMxNy4yNTggLTEuMDEzIDE3Ljk0OCAtMi41OTUgMTcuNzU2IC00LjJDMTYuNDE0IC00LjEzOCAxNC43NDEgLTMuMzM0IDEzLjY1NyAtMi4xODFDMTIuNjkxIC0xLjE2OCAxMS44NjEgMC40NjYgMTIuMDc2IDIuMDAzQzEzLjU4MyAyLjExOCAxNS4xMzUgMS4zMSAxNi4yMTIgMC4xNjJaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9nPgogIAogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI1MCIgeT0iMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmaWxsPSIjRkZGRkZGIiBmb250LXdlaWdodD0iNDAwIj5ET1dOTE9BRCBPTiBUSEU8L3RleHQ+CiAgPHRleHQgeD0iNTAiIHk9IjMyIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjRkZGRkZGIj5BcHAgU3RvcmU8L3RleHQ+Cjwvc3ZnPgo=" alt="Download on the App Store">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUzIiB2aWV3Qm94PSIwIDAgMTgwIDUzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iNTMiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNBNkE2QTYiIHN0cm9rZS13aWR0aD0iMSIvPgogIAogIDwhLS0gQW5kcm9pZCBSb2JvdCBJY29uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyLCA4KSI+CiAgICA8cGF0aCBkPSJNMTcuNiA5LjQ4TDE2LjA1IDYuODRDMTUuOTEgNi42MiAxNS42NSA2LjUzIDE1LjQzIDYuNjdDMTUuMjEgNi44MSAxNS4xMiA3LjA3IDE1LjI2IDcuMjlMMTYuODIgOS45NEM0OS45NSA4Ljk2IDEyLjY1IDguOTYgMTAuNzggOS45NEwxMi4zNCA3LjI5QzEyLjQ4IDcuMDcgMTIuMzkgNi44MSAxMi4xNyA2LjY3QzExLjk1IDYuNTMgMTEuNjkgNi42MiAxMS41NSA2Ljg0TDEwIDkuNDhDNy44NSAxMC44MSA2LjUgMTMuMTIgNi41IDE1Ljc1SDIxLjFDMjEuMSAxMy4xMiAxOS43NSAxMC44MSAxNy42IDkuNDhaTTEwLjI1IDEzLjhDOS42NiAxMy44IDkuMTggMTMuMzIgOS4xOCAxMi43M0M5LjE4IDEyLjE0IDkuNjYgMTEuNjYgMTAuMjUgMTEuNjZDMTAuODQgMTEuNjYgMTEuMzIgMTIuMTQgMTEuMzIgMTIuNzNDMTEuMzIgMTMuMzIgMTAuODQgMTMuOCAxMC4yNSAxMy44Wk0xNy4zNSAxMy44QzE2Ljc2IDEzLjggMTYuMjggMTMuMzIgMTYuMjggMTIuNzNDMTYuMjggMTIuMTQgMTYuNzYgMTEuNjYgMTcuMzUgMTEuNjZDMTcuOTQgMTEuNjYgMTguNDIgMTIuMTQgMTguNDIgMTIuNzNDMTguNDIgMTMuMzIgMTcuOTQgMTMuOCAxNy4zNSAxMy44WiIgZmlsbD0iIzNEREM4NCIvPgogICAgPHJlY3QgeD0iNi41IiB5PSIxNi41IiB3aWR0aD0iMTQuNiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiMzRERDODQiLz4KICAgIDxwYXRoIGQ9Ik0xMS44IDIwLjVMMTMuOCAyMi41TDE1LjggMjAuNSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTMuOCAxOC41VjIyLjUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICAKICA8IS0tIFRleHQgLS0+CiAgPHRleHQgeD0iNTAiIHk9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI0MDAiPkRPV05MT0FEPC90ZXh0PgogIDx0ZXh0IHg9IjUwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+QVBLIEZpbGU8L3RleHQ+Cjwvc3ZnPgo=" alt="Download APK File">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="termsLink">Şartlar</a>
+                <a href="#" class="footer-link" id="privacyLink">Gizlilik</a>
+                <a href="#" class="footer-link" id="aboutLink">Hakkında</a>
+            </div>
+            <p class="footer-copyright">© 2025 LUMARLİVE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            tr: {
+                tagline: "Oyun & Sesli Sohbet — Eğlenceye tek dokunuş.",
+                futureTitle: "Geleceğin Yaşam Tarzı",
+                futureDesc: "Oyun, sohbet ve topluluk deneyimini tek yerde topla; daha özgür, daha eğlenceli.",
+                communityTitle: "Sağlıklı ve Güzel Topluluk",
+                communityDesc: "Saygı ve güven temelinde; eğlence, keşif ve yeni arkadaşlıklar.",
+                downloadTitle: "Şimdi İndir",
+                downloadDesc: "LUMARLİVE deneyimini mobil cihazında yaşa",
+                terms: "Şartlar",
+                privacy: "Gizlilik",
+                about: "Hakkında"
+            },
+            en: {
+                tagline: "Gaming & Voice Chat — Fun at one touch.",
+                futureTitle: "Future Lifestyle",
+                futureDesc: "Combine gaming, chat and community experience in one place; more free, more fun.",
+                communityTitle: "Healthy and Beautiful Community",
+                communityDesc: "Based on respect and trust; entertainment, discovery and new friendships.",
+                downloadTitle: "Download Now",
+                downloadDesc: "Experience LUMARLİVE on your mobile device",
+                terms: "Terms",
+                privacy: "Privacy",
+                about: "About"
+            },
+            ar: {
+                tagline: "الألعاب والدردشة الصوتية — المتعة بلمسة واحدة.",
+                futureTitle: "أسلوب حياة المستقبل",
+                futureDesc: "اجمع تجربة الألعاب والدردشة والمجتمع في مكان واحد؛ أكثر حرية وأكثر متعة.",
+                communityTitle: "مجتمع صحي وجميل",
+                communityDesc: "على أساس الاحترام والثقة؛ الترفيه والاستكشاف والصداقات الجديدة.",
+                downloadTitle: "تحميل الآن",
+                downloadDesc: "اختبر LUMARLİVE على جهازك المحمول",
+                terms: "الشروط",
+                privacy: "الخصوصية",
+                about: "حول"
+            }
+        };
+
+        // Language switching
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            
+            document.getElementById('heroTagline').textContent = t.tagline;
+            document.getElementById('futureTitle').textContent = t.futureTitle;
+            document.getElementById('futureDesc').textContent = t.futureDesc;
+            document.getElementById('communityTitle').textContent = t.communityTitle;
+            document.getElementById('communityDesc').textContent = t.communityDesc;
+            document.getElementById('storeTitle').textContent = t.downloadTitle;
+            document.getElementById('storeDesc').textContent = t.downloadDesc;
+            document.getElementById('termsLink').textContent = t.terms;
+            document.getElementById('privacyLink').textContent = t.privacy;
+            document.getElementById('aboutLink').textContent = t.about;
+            
+            // RTL support
+            const isRTL = lang === 'ar';
+            document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+        }
+
+        // Smooth scroll
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Event listeners
+        document.getElementById('languageSelect').addEventListener('change', function(e) {
+            changeLanguage(e.target.value);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            changeLanguage('tr');
+            
+            // Add fade-in animation to elements as they scroll into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all sections
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
