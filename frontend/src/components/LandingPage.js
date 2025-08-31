@@ -97,13 +97,13 @@ const LandingPage = () => {
             <p className="hero-tagline">{t.tagline}</p>
             
             <div className="cta-buttons">
-              <a href="#" className="store-badge">
+              <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" className="store-badge" target="_blank" rel="noopener noreferrer">
                 <img src="/google-play-badge.svg" alt="Get it on Google Play" />
               </a>
-              <a href="#" className="store-badge">
+              <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" className="store-badge" target="_blank" rel="noopener noreferrer">
                 <img src="/app-store-badge.svg" alt="Download on the App Store" />
               </a>
-              <a href="#" className="store-badge">
+              <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" className="store-badge" target="_blank" rel="noopener noreferrer">
                 <img src="/apk-download-badge.svg" alt="Download APK File" />
               </a>
             </div>
