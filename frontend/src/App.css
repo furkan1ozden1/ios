@@ -124,6 +124,12 @@ body {
   align-items: center;
   padding-top: 80px;
   background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a2e 100%);
+  background-image: 
+    linear-gradient(rgba(11, 11, 15, 0.8), rgba(11, 11, 15, 0.8)),
+    url('https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/q7hxsyto_Ads%C4%B1z%20tasar%C4%B1m.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   position: relative;
   overflow: hidden;
 }
