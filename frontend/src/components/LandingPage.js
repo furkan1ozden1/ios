@@ -172,10 +172,10 @@ const LandingPage = () => {
           
           <div className="store-badges">
             <a href="#" className="store-badge-large">
-              <img src="/google-play-badge.png" alt="Get it on Google Play" />
+              <img src="/google-play-badge.svg" alt="Get it on Google Play" />
             </a>
             <a href="#" className="store-badge-large">
-              <img src="/app-store-badge.png" alt="Download on the App Store" />
+              <img src="/app-store-badge.svg" alt="Download on the App Store" />
             </a>
           </div>
           
