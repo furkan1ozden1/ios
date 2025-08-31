@@ -101,10 +101,10 @@ const LandingPage = () => {
             
             <div className="cta-buttons">
               <a href="#" className="store-badge">
-                <img src="/google-play-badge.png" alt="Get it on Google Play" />
+                <img src="/google-play-badge.svg" alt="Get it on Google Play" />
               </a>
               <a href="#" className="store-badge">
-                <img src="/app-store-badge.png" alt="Download on the App Store" />
+                <img src="/app-store-badge.svg" alt="Download on the App Store" />
               </a>
             </div>
             
