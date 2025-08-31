@@ -173,14 +173,10 @@ const LandingPage = () => {
             <a href="#" className="store-badge-large">
               <img src="/app-store-badge.svg" alt="Download on the App Store" />
             </a>
+            <a href="#" className="store-badge-large">
+              <img src="/apk-download-badge.svg" alt="Download APK File" />
+            </a>
           </div>
-          
-          <Button 
-            className="btn-primary web-app-main"
-            onClick={() => window.open('#', '_blank')}
-          >
-            {t.webApp}
-          </Button>
         </div>
       </section>
 
