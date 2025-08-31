@@ -329,6 +329,7 @@ body {
   justify-content: center;
   gap: 24px;
   margin-bottom: 40px;
+  flex-wrap: wrap;
 }
 
 .store-badge-large {
