@@ -12,7 +12,6 @@ const translations = {
     communityDesc: "Saygı ve güven temelinde; eğlence, keşif ve yeni arkadaşlıklar.",
     downloadTitle: "Şimdi İndir",
     downloadDesc: "LUMARLİVE deneyimini mobil cihazında yaşa",
-    webApp: "Web Uygulamasını Aç",
     terms: "Şartlar",
     privacy: "Gizlilik",
     about: "Hakkında"
@@ -25,7 +24,6 @@ const translations = {
     communityDesc: "Based on respect and trust; entertainment, discovery and new friendships.",
     downloadTitle: "Download Now",
     downloadDesc: "Experience LUMARLİVE on your mobile device",
-    webApp: "Open Web App",
     terms: "Terms",
     privacy: "Privacy",
     about: "About"
@@ -38,7 +36,6 @@ const translations = {
     communityDesc: "على أساس الاحترام والثقة؛ الترفيه والاستكشاف والصداقات الجديدة.",
     downloadTitle: "تحميل الآن",
     downloadDesc: "اختبر LUMARLİVE على جهازك المحمول",
-    webApp: "فتح تطبيق الويب",
     terms: "الشروط",
     privacy: "الخصوصية",
     about: "حول"
