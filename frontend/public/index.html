@@ -1,151 +1,663 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-        <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMARLİVE - Oyun & Sesli Sohbet</title>
+    <meta name="description" content="LUMARLİVE - Oyun, sohbet ve topluluk deneyimini tek yerde yaşa. Eğlenceye tek dokunuş!">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Kode+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Spline Runtime -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.44/build/spline-viewer.js"></script>
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0B0B0F;
+            --bg-secondary: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: #4D4D4D;
+            --brand-primary: #8A63FF;
+            --brand-secondary: #22D3EE;
+            --border-subtle: rgba(255, 255, 255, 0.25);
+        }
+        
+        body {
+            font-family: 'Kode Mono', 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 7.6923%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            height: 40px;
+            width: 40px;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .lang-select {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 0px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-select:hover {
+            border-color: var(--brand-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a2e 100%);
+            background-image: 
+                linear-gradient(rgba(11, 11, 15, 0.8), rgba(11, 11, 15, 0.8)),
+                url('https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/q7hxsyto_Ads%C4%B1z%20tasar%C4%B1m.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 7.6923%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', 'Rajdhani', 'Kode Mono', monospace;
+            font-size: clamp(54px, 10vw, 88px);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            position: relative;
+            
+            background: linear-gradient(135deg, 
+                #ff006e 0%,
+                #8A63FF 25%, 
+                #22D3EE 50%, 
+                #06ffa5 75%,
+                #ffbe0b 100%
+            );
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            animation: gradientShift 4s ease-in-out infinite;
+            
+            filter: drop-shadow(0 0 20px rgba(138, 99, 255, 0.4)) 
+                    drop-shadow(0 0 40px rgba(34, 211, 238, 0.3));
+            
+            transform: perspective(1000px) rotateX(10deg);
+            text-transform: uppercase;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 200% 50%; }
+            75% { background-position: 300% 50%; }
+        }
+        
+        .hero-tagline {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .store-badge {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .store-badge img {
+            height: 60px;
+            width: 180px;
+            object-fit: contain;
+        }
+        
+        .store-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .spline-container {
+            width: 100%;
+            height: 700px;
+            position: relative;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            color: var(--brand-primary);
+            font-size: 32px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        /* Content Sections */
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 7.6923%;
+        }
+        
+        .section-content {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .section-content.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        .section-description {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 500px;
+        }
+        
+        .section-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 0px;
+            transition: transform 0.5s ease;
+        }
+        
+        .section-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Store Section */
+        .store-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 7.6923%;
+            background: var(--bg-secondary);
+        }
+        
+        .store-content {
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .store-title {
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        .store-description {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+        
+        .store-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .store-badge-large {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .store-badge-large img {
+            height: 80px;
+            width: 240px;
+            object-fit: contain;
+        }
+        
+        .store-badge-large:hover {
+            transform: scale(1.08);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 40px 7.6923%;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] .hero-content,
+        [dir="rtl"] .section-content {
+            direction: rtl;
+        }
+        
+        [dir="rtl"] .text-right { text-align: left; }
+        [dir="rtl"] .text-left { text-align: right; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-content,
+            .section-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .text-left,
+            .text-right {
+                text-align: center;
+            }
+            
+            .spline-container {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px 20px;
+                height: 70px;
+            }
+            
+            .hero,
+            .content-section {
+                padding: 70px 20px 40px;
+            }
+            
+            .store-section {
+                padding: 60px 20px;
+            }
+            
+            .footer {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-links {
+                gap: 20px;
+            }
+            
+            .store-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .spline-container {
+                height: 400px;
+            }
+            
+            .section-image {
+                height: 300px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/d73o5hqt_Ads%C4%B1z%20tasar%C4%B1m.png" alt="LUMARLİVE" class="logo">
+            <span class="logo-text">LUMARLİVE</span>
+        </div>
+        
+        <nav class="nav">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <select class="lang-select" id="languageSelect">
+                <option value="tr">TR</option>
+                <option value="en">EN</option>
+                <option value="ar">AR</option>
+            </select>
+        </nav>
+    </header>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-        <title>Emergent | Fullstack App</title>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <a
-            id="emergent-badge"
-            target="_blank"
-            href="https://app.emergent.sh/?utm_source=emergent-badge"
-            style="
-                display: flex !important;
-                align-items: center !important;
-                position: fixed !important;
-                bottom: 20px;
-                right: 20px;
-                text-decoration: none;
-                padding: 6px 10px;
-                font-family: -apple-system, BlinkMacSystemFont,
-                    &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell,
-                    &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;,
-                    sans-serif !important;
-                font-size: 12px !important;
-                z-index: 9999 !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-                border-radius: 8px !important;
-                background-color: #ffffff !important;
-                border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            "
-        >
-            <div
-                style="display: flex; flex-direction: row; align-items: center"
-            >
-                <img
-                    style="width: 20px; height: 20px; margin-right: 8px"
-                    src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4"
-                />
-                <p
-                    style="
-                        color: #000000;
-                        font-family: -apple-system, BlinkMacSystemFont,
-                            &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu,
-                            Cantarell, &quot;Open Sans&quot;,
-                            &quot;Helvetica Neue&quot;, sans-serif !important;
-                        font-size: 12px !important;
-                        align-items: center;
-                        margin-bottom: 0;
-                    "
-                >
-                    Made with Emergent
-                </p>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-left fade-in">
+                <h1 class="hero-title" data-text="LUMARLİVE">LUMARLİVE</h1>
+                <p class="hero-tagline" id="heroTagline">Oyun & Sesli Sohbet — Eğlenceye tek dokunuş.</p>
+                
+                <div class="cta-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="/google-play-badge.svg" alt="Get it on Google Play">
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="/app-store-badge.svg" alt="Download on the App Store">
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge" target="_blank" rel="noopener noreferrer">
+                        <img src="/apk-download-badge.svg" alt="Download APK File">
+                    </a>
+                </div>
             </div>
-        </a>
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
-            });
-        </script>
-    </body>
+            
+            <div class="hero-right fade-in">
+                <div class="spline-container">
+                    <spline-viewer url="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode"></spline-viewer>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="scrollToSection('future')">
+            &#8595;
+        </div>
+    </section>
+
+    <!-- Future Lifestyle Section -->
+    <section id="future" class="content-section">
+        <div class="section-content">
+            <div class="text-content text-left fade-in">
+                <h2 class="section-title" id="futureTitle">Geleceğin Yaşam Tarzı</h2>
+                <p class="section-description" id="futureDesc">Oyun, sohbet ve topluluk deneyimini tek yerde topla; daha özgür, daha eğlenceli.</p>
+            </div>
+            <div class="image-content fade-in">
+                <img 
+                    src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/sfnpdxro_01adbc9d-1c66-457e-9a06-295fbf81d0b1.jpeg"
+                    alt="LUMARLİVE Future Gaming Lifestyle"
+                    class="section-image"
+                    loading="lazy"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="content-section">
+        <div class="section-content reverse">
+            <div class="image-content fade-in">
+                <img 
+                    src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/qzn0rmqa_IMG_6191.png"
+                    alt="LUMARLİVE Community Together"
+                    class="section-image"
+                    loading="lazy"
+                >
+            </div>
+            <div class="text-content text-right fade-in">
+                <h2 class="section-title" id="communityTitle">Sağlıklı ve Güzel Topluluk</h2>
+                <p class="section-description" id="communityDesc">Saygı ve güven temelinde; eğlence, keşif ve yeni arkadaşlıklar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section id="store" class="store-section">
+        <div class="store-content fade-in">
+            <h2 class="store-title" id="storeTitle">Şimdi İndir</h2>
+            <p class="store-description" id="storeDesc">LUMARLİVE deneyimini mobil cihazında yaşa</p>
+            
+            <div class="store-badges">
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="/google-play-badge.svg" alt="Get it on Google Play">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="/app-store-badge.svg" alt="Download on the App Store">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.lumarx.live.video.chat&pcampaignid=web_share" class="store-badge-large" target="_blank" rel="noopener noreferrer">
+                    <img src="/apk-download-badge.svg" alt="Download APK File">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="termsLink">Şartlar</a>
+                <a href="#" class="footer-link" id="privacyLink">Gizlilik</a>
+                <a href="#" class="footer-link" id="aboutLink">Hakkında</a>
+            </div>
+            <p class="footer-copyright">© 2025 LUMARLİVE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            tr: {
+                tagline: "Oyun & Sesli Sohbet — Eğlenceye tek dokunuş.",
+                futureTitle: "Geleceğin Yaşam Tarzı",
+                futureDesc: "Oyun, sohbet ve topluluk deneyimini tek yerde topla; daha özgür, daha eğlenceli.",
+                communityTitle: "Sağlıklı ve Güzel Topluluk",
+                communityDesc: "Saygı ve güven temelinde; eğlence, keşif ve yeni arkadaşlıklar.",
+                downloadTitle: "Şimdi İndir",
+                downloadDesc: "LUMARLİVE deneyimini mobil cihazında yaşa",
+                terms: "Şartlar",
+                privacy: "Gizlilik",
+                about: "Hakkında"
+            },
+            en: {
+                tagline: "Gaming & Voice Chat — Fun at one touch.",
+                futureTitle: "Future Lifestyle",
+                futureDesc: "Combine gaming, chat and community experience in one place; more free, more fun.",
+                communityTitle: "Healthy and Beautiful Community",
+                communityDesc: "Based on respect and trust; entertainment, discovery and new friendships.",
+                downloadTitle: "Download Now",
+                downloadDesc: "Experience LUMARLİVE on your mobile device",
+                terms: "Terms",
+                privacy: "Privacy",
+                about: "About"
+            },
+            ar: {
+                tagline: "الألعاب والدردشة الصوتية — المتعة بلمسة واحدة.",
+                futureTitle: "أسلوب حياة المستقبل",
+                futureDesc: "اجمع تجربة الألعاب والدردشة والمجتمع في مكان واحد؛ أكثر حرية وأكثر متعة.",
+                communityTitle: "مجتمع صحي وجميل",
+                communityDesc: "على أساس الاحترام والثقة؛ الترفيه والاستكشاف والصداقات الجديدة.",
+                downloadTitle: "تحميل الآن",
+                downloadDesc: "اختبر LUMARLİVE على جهازك المحمول",
+                terms: "الشروط",
+                privacy: "الخصوصية",
+                about: "حول"
+            }
+        };
+
+        // Language switching
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            
+            document.getElementById('heroTagline').textContent = t.tagline;
+            document.getElementById('futureTitle').textContent = t.futureTitle;
+            document.getElementById('futureDesc').textContent = t.futureDesc;
+            document.getElementById('communityTitle').textContent = t.communityTitle;
+            document.getElementById('communityDesc').textContent = t.communityDesc;
+            document.getElementById('storeTitle').textContent = t.downloadTitle;
+            document.getElementById('storeDesc').textContent = t.downloadDesc;
+            document.getElementById('termsLink').textContent = t.terms;
+            document.getElementById('privacyLink').textContent = t.privacy;
+            document.getElementById('aboutLink').textContent = t.about;
+            
+            // RTL support
+            const isRTL = lang === 'ar';
+            document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+        }
+
+        // Smooth scroll
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Event listeners
+        document.getElementById('languageSelect').addEventListener('change', function(e) {
+            changeLanguage(e.target.value);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            changeLanguage('tr');
+        });
+    </script>
+</body>
 </html>
