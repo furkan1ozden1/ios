@@ -338,7 +338,8 @@ body {
 
 .store-badge-large img {
   height: 80px;
-  width: auto;
+  width: 240px;
+  object-fit: contain;
 }
 
 .store-badge-large:hover {
