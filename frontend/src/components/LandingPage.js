@@ -72,7 +72,7 @@ const LandingPage = () => {
       {/* Navigation Header */}
       <header className="dark-header">
         <div className="dark-logo-container">
-          <img src="/logo.svg" alt="LUMARLİVE" className="dark-logo" />
+          <img src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/d73o5hqt_Ads%C4%B1z%20tasar%C4%B1m.png" alt="LUMARLİVE" className="dark-logo" />
           <span className="logo-text">LUMARLİVE</span>
         </div>
         
