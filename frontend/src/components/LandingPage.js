@@ -93,7 +93,7 @@ const LandingPage = () => {
       <section id="hero" className="hero-section">
         <div className="hero-content">
           <div className="hero-left">
-            <h1 className="hero-title">LUMARLİVE</h1>
+            <h1 className="hero-title" data-text="LUMARLİVE">LUMARLİVE</h1>
             <p className="hero-tagline">{t.tagline}</p>
             
             <div className="cta-buttons">
