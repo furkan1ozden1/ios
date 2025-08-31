@@ -1,0 +1,15 @@
+<svg width="180" height="53" viewBox="0 0 180 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="53" rx="8" fill="#000000" stroke="#A6A6A6" stroke-width="1"/>
+  
+  <!-- Google Play Icon -->
+  <g transform="translate(12, 10)">
+    <path d="M3.609 3.359L16.505 16.255L8.755 24.005L0.859 16.109C-0.531 14.719 -0.531 12.469 0.859 11.079L3.609 3.359Z" fill="#EA4335"/>
+    <path d="M16.505 16.255L8.755 24.005L3.609 28.151C2.219 29.541 -0.031 29.541 -1.421 28.151L3.609 3.359L16.505 16.255Z" fill="#FBBC04"/>
+    <path d="M16.505 16.255L24.255 8.505C25.645 7.115 25.645 4.865 24.255 3.475L16.505 16.255Z" fill="#4285F4"/>
+    <path d="M8.755 24.005L16.505 16.255L24.255 24.005C25.645 25.395 25.645 27.645 24.255 29.035L8.755 24.005Z" fill="#34A853"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="50" y="18" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#FFFFFF" font-weight="400">GET IT ON</text>
+  <text x="50" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">Google Play</text>
+</svg>
