@@ -1,0 +1,15 @@
+<svg width="180" height="53" viewBox="0 0 180 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="53" rx="8" fill="#000000" stroke="#A6A6A6" stroke-width="1"/>
+  
+  <!-- Android Robot Icon -->
+  <g transform="translate(12, 8)">
+    <path d="M17.6 9.48L16.05 6.84C15.91 6.62 15.65 6.53 15.43 6.67C15.21 6.81 15.12 7.07 15.26 7.29L16.82 9.94C14.95 8.96 12.65 8.96 10.78 9.94L12.34 7.29C12.48 7.07 12.39 6.81 12.17 6.67C11.95 6.53 11.69 6.62 11.55 6.84L10 9.48C7.85 10.81 6.5 13.12 6.5 15.75H21.1C21.1 13.12 19.75 10.81 17.6 9.48ZM10.25 13.8C9.66 13.8 9.18 13.32 9.18 12.73C9.18 12.14 9.66 11.66 10.25 11.66C10.84 11.66 11.32 12.14 11.32 12.73C11.32 13.32 10.84 13.8 10.25 13.8ZM17.35 13.8C16.76 13.8 16.28 13.32 16.28 12.73C16.28 12.14 16.76 11.66 17.35 11.66C17.94 11.66 18.42 12.14 18.42 12.73C18.42 13.32 17.94 13.8 17.35 13.8Z" fill="#3DDC84"/>
+    <rect x="6.5" y="16.5" width="14.6" height="12" rx="2" fill="#3DDC84"/>
+    <path d="M11.8 20.5L13.8 22.5L15.8 20.5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.8 18.5V22.5" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="50" y="18" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#FFFFFF" font-weight="400">DOWNLOAD</text>
+  <text x="50" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">APK File</text>
+</svg>
