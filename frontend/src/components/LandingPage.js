@@ -137,8 +137,8 @@ const LandingPage = () => {
           </div>
           <div className="image-content">
             <img 
-              src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwzfHxnYW1pbmd8ZW58MHx8fHwxNzU2NjAwOTI3fDA&ixlib=rb-4.1.0&q=85"
-              alt="Future Gaming Lifestyle"
+              src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/sfnpdxro_01adbc9d-1c66-457e-9a06-295fbf81d0b1.jpeg"
+              alt="LUMARLİVE Future Gaming Lifestyle"
               className="section-image"
               loading="lazy"
             />
