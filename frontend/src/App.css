@@ -185,7 +185,8 @@ body {
 
 .store-badge img {
   height: 60px;
-  width: auto;
+  width: 180px;
+  object-fit: contain;
 }
 
 .store-badge:hover {
