@@ -151,8 +151,8 @@ const LandingPage = () => {
         <div className="section-content reverse">
           <div className="image-content">
             <img 
-              src="https://images.unsplash.com/photo-1555819207-d089c9205ba5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxzb2NpYWwlMjBjaGF0fGVufDB8fHx8MTc1NjYwMDkzMnww&ixlib=rb-4.1.0&q=85"
-              alt="Community Together"
+              src="https://customer-assets.emergentagent.com/job_voice-chat-app-10/artifacts/qzn0rmqa_IMG_6191.png"
+              alt="LUMARLİVE Community Together"
               className="section-image"
               loading="lazy"
             />
